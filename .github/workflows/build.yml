@@ -25,12 +25,16 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if [ -f "SimpleJapaneseKeyboard.zip" ]; then
-            unzip -o SimpleJapaneseKeyboard.zip
+          ls -la
+          for z in *.zip; do
+            [ -f "$z" ] && unzip -o "$z"
+          done
+          SETTINGS_FILE=$(find . -name "settings.gradle.kts" | head -n 1)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "ERROR: settings.gradle.kts が見つかりません。ZIPファイルをアップロードしてください。"
+            exit 1
           fi
-          if [ -f "SimpleJapaneseKeyboard/settings.gradle.kts" ]; then
-            cd SimpleJapaneseKeyboard
-          fi
+          cd "$(dirname "$SETTINGS_FILE")"
           gradle assembleDebug
 
       - name: Upload APK
