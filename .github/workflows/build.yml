@@ -23,17 +23,55 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
+      - name: Prepare Project & Download Open-Source Japanese Dictionary (SKK-JISYO.L)
         run: |
-          ls -la
           for z in *.zip; do
             [ -f "$z" ] && unzip -o "$z"
           done
           SETTINGS_FILE=$(find . -name "settings.gradle.kts" | head -n 1)
           if [ -z "$SETTINGS_FILE" ]; then
-            echo "ERROR: settings.gradle.kts が見つかりません。ZIPファイルをアップロードしてください。"
+            echo "ERROR: settings.gradle.kts not found."
             exit 1
           fi
+          PROJ_DIR=$(dirname "$SETTINGS_FILE")
+          python3 - "$PROJ_DIR/app/src/main/assets/skk_dict.tsv" << 'EOF'
+          import sys, urllib.request, re
+
+          out_path = sys.argv[1]
+          url = "https://raw.githubusercontent.com/skk-dev/dict/master/SKK-JISYO.L"
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              raw = urllib.request.urlopen(req, timeout=30).read().decode("euc_jp", errors="ignore")
+              in_okuri_nasi = False
+              count = 0
+              with open(out_path, "w", encoding="utf-8") as f:
+                  for line in raw.splitlines():
+                      if line.startswith(";; okuri-nasi entries."):
+                          in_okuri_nasi = True
+                          continue
+                      if not in_okuri_nasi or line.startswith(";") or " /" not in line:
+                          continue
+                      reading, rest = line.split(" ", 1)
+                      if not re.fullmatch(r"[ぁ-んー]+", reading):
+                          continue
+                      cands = []
+                      for item in rest.strip("/").split("/"):
+                          word = item.split(";")[0].strip()
+                          if word and not word.startswith("(") and word not in cands:
+                              cands.append(word)
+                          if len(cands) >= 8:
+                              break
+                      if cands:
+                          f.write(f"{reading}\t{','.join(cands)}\n")
+                          count += 1
+              print(f"Downloaded SKK-JISYO.L: {count} entries saved.")
+          except Exception as e:
+              print(f"Warning: Could not download SKK-JISYO.L ({e}), using built-in dictionary.")
+          EOF
+
+      - name: Build Debug APK
+        run: |
+          SETTINGS_FILE=$(find . -name "settings.gradle.kts" | head -n 1)
           cd "$(dirname "$SETTINGS_FILE")"
           gradle assembleDebug
 
