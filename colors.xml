@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kb_background">#ECEFF4</color>
+    <color name="kb_candidate_bg">#E5E9F0</color>
+    <color name="key_normal_bg">#FFFFFF</color>
+    <color name="key_normal_pressed">#D8DEE9</color>
+    <color name="key_special_bg">#D8DEE9</color>
+    <color name="key_special_pressed">#C5CEDB</color>
+    <color name="key_enter_bg">#2E6BFF</color>
+    <color name="key_enter_pressed">#1E54D6</color>
+    <color name="key_text">#1F2937</color>
+    <color name="key_enter_text">#FFFFFF</color>
+    <color name="candidate_chip_bg">#FFFFFF</color>
+    <color name="candidate_text">#111827</color>
+</resources>

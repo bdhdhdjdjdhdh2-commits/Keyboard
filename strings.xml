@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Simple Keyboard</string>
+    <string name="ime_name">Simple Japanese Keyboard</string>
+    <string name="subtype_ja">日本語（ローマ字）</string>
+    <string name="subtype_en">English (QWERTY)</string>
+    <string name="settings_title">Simple Keyboard 設定</string>
+    <string name="settings_subtitle">以下の手順でキーボードを有効にして切り替えてください。</string>
+    <string name="btn_enable_ime">1. キーボードを有効にする</string>
+    <string name="btn_switch_ime">2. 入力方法を切り替える</string>
+    <string name="switch_vibration">キー入力時のバイブレーション</string>
+    <string name="test_input_hint">ここで入力をテストできます...</string>
+</resources>
